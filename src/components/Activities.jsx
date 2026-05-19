@@ -3,30 +3,38 @@ import { useInView } from '../hooks/useFirestoreData';
 export default function Activities({ agenda }) {
   const [ref, isInView] = useInView();
 
-  const formatDate = (dateStr) => {
-    try {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    } catch {
-      return dateStr;
-    }
+  const fmtDate = (dateStr) => {
+    if (!dateStr) return null;
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return null;
+    return {
+      day: d.getDate(),
+      month: d.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase(),
+      full: d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+    };
   };
 
-  const getMonth = (dateStr) => {
-    try {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase();
-    } catch {
-      return '';
+  const renderDateBadge = (item) => {
+    const date = fmtDate(item.tanggal);
+    if (!date) {
+      return (
+        <div className="activity-card__date">
+          <span className="activity-card__day">📅</span>
+        </div>
+      );
     }
+    return (
+      <div className="activity-card__date">
+        <span className="activity-card__day">{date.day}</span>
+        <span className="activity-card__month">{date.month}</span>
+      </div>
+    );
   };
 
-  const getDay = (dateStr) => {
-    try {
-      return new Date(dateStr).getDate();
-    } catch {
-      return '';
-    }
+  const renderDateText = (item) => {
+    const date = fmtDate(item.tanggal);
+    if (!date) return item.tanggal || '-';
+    return date.full;
   };
 
   return (
@@ -41,10 +49,7 @@ export default function Activities({ agenda }) {
         <div className="activities__timeline">
           {agenda.map((item, i) => (
             <div className="activity-card" key={item.id || i} style={{ animationDelay: `${i * 0.1}s` }}>
-              <div className="activity-card__date">
-                <span className="activity-card__day">{getDay(item.tanggal)}</span>
-                <span className="activity-card__month">{getMonth(item.tanggal)}</span>
-              </div>
+              {renderDateBadge(item)}
               <div className="activity-card__line" />
               <div className="activity-card__content">
                 <h3>{item.judul}</h3>
@@ -57,7 +62,7 @@ export default function Activities({ agenda }) {
                     </svg>
                     {item.lokasi}
                   </span>
-                  <span className="activity-card__full-date">{formatDate(item.tanggal)}</span>
+                  <span className="activity-card__full-date">{renderDateText(item)}</span>
                 </div>
               </div>
             </div>

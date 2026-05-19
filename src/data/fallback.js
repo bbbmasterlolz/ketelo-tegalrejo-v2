@@ -38,11 +38,11 @@ export const fallbackGaleri = [
 ];
 
 export const fallbackAgenda = [
-  { judul: '-', tanggal: '2026-01-01', deskripsi: '-', lokasi: '-' },
-  { judul: '-', tanggal: '2026-01-01', deskripsi: '-', lokasi: '-' },
-  { judul: '-', tanggal: '2026-01-01', deskripsi: '-', lokasi: '-' },
-  { judul: '-', tanggal: '2026-01-01', deskripsi: '-', lokasi: '-' },
-  { judul: '-', tanggal: '2026-01-01', deskripsi: '-', lokasi: '-' },
+  { judul: '-', tanggal: '2026-01-01', tanggal_selesai: '', deskripsi: '-', lokasi: '-' },
+  { judul: '-', tanggal: '2026-01-01', tanggal_selesai: '', deskripsi: '-', lokasi: '-' },
+  { judul: '-', tanggal: '2026-01-01', tanggal_selesai: '', deskripsi: '-', lokasi: '-' },
+  { judul: '-', tanggal: '2026-01-01', tanggal_selesai: '', deskripsi: '-', lokasi: '-' },
+  { judul: '-', tanggal: '2026-01-01', tanggal_selesai: '', deskripsi: '-', lokasi: '-' },
 ];
 
 export const fallbackPotensi = [

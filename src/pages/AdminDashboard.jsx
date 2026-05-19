@@ -228,7 +228,10 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
 
   const resetForm = () => {
     const empty = {};
-    fields.forEach((f) => { empty[f.key] = ''; });
+    fields.forEach((f) => {
+      empty[f.key] = '';
+      if (f.endKey) empty[f.endKey] = '';
+    });
     setForm(empty);
     setEditing(null);
     setMsg('');
@@ -317,6 +320,18 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
                 <input type="file" accept="image/*" onChange={(e) => handleImage(field.key, e.target.files[0])} />
                 <p className="admin__hint">Maks ~900KB. Gambar akan dikompresi otomatis.</p>
               </div>
+            ) : field.type === 'daterange' ? (
+              <div className="admin__daterange">
+                <div className="admin__daterange-field">
+                  <span className="admin__daterange-label">Mulai</span>
+                  <input type="date" value={form[field.key] || ''} onChange={(e) => handleChange(field.key, e.target.value)} />
+                </div>
+                <span className="admin__daterange-separator"> </span>
+                <div className="admin__daterange-field">
+                  <span className="admin__daterange-label">Selesai (tidak wajib)</span>
+                  <input type="date" value={form[field.endKey] || ''} onChange={(e) => handleChange(field.endKey, e.target.value)} />
+                </div>
+              </div>
             ) : field.type === 'date' ? (
               <input type="date" value={form[field.key] || ''} onChange={(e) => handleChange(field.key, e.target.value)} />
             ) : field.type === 'number' ? (
@@ -348,22 +363,24 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
             <tr>
               <th>No</th>
               {fields.filter(f => f.type !== 'image' && f.type !== 'textarea').map((f) => <th key={f.key}>{f.label}</th>)}
-              <th>Foto</th>
+              {fields.some(f => f.type === 'image') && <th>Foto</th>}
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
             {items.length === 0 ? (
-              <tr><td colSpan={fields.length + 2} className="admin__empty">Belum ada data. Klik tombol tambah di atas.</td></tr>
+              <tr><td colSpan={fields.filter(f => f.type !== 'image' && f.type !== 'textarea').length + (fields.some(f => f.type === 'image') ? 3 : 2)} className="admin__empty">Belum ada data. Klik tombol tambah di atas.</td></tr>
             ) : items.map((item, i) => (
               <tr key={item.id}>
                 <td>{i + 1}</td>
                 {fields.filter(f => f.type !== 'image' && f.type !== 'textarea').map((f) => (
                   <td key={f.key}>{item[f.key] || '-'}</td>
                 ))}
-                <td>
-                  {item.foto ? <img src={item.foto} alt="" className="admin__table-img" /> : '-'}
-                </td>
+                {fields.some(f => f.type === 'image') && (
+                  <td>
+                    {item.foto ? <img src={item.foto} alt="" className="admin__table-img" /> : '-'}
+                  </td>
+                )}
                 <td className="admin__actions">
                   <button className="admin__edit-btn" onClick={() => openEdit(item)}>Ubah</button>
                   <button className="admin__delete-btn" onClick={() => handleDelete(item.id)}>Hapus</button>
