@@ -5,12 +5,12 @@ import { getAuth } from 'firebase/auth';
 // TODO: Replace with your actual Firebase config from Firebase Console
 // Go to: Firebase Console > Project Settings > General > Your apps > Firebase SDK snippet
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyC8u0YZ0NRRJxjEYX5RwMdlUwUx1MH3cfA",
   authDomain: "ketelo-tegalrejo.firebaseapp.com",
   projectId: "ketelo-tegalrejo",
   storageBucket: "ketelo-tegalrejo.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  messagingSenderId: "41122558498",
+  appId: "1:41122558498:web:5edee8641d447046e3907b"
 };
 
 const app = initializeApp(firebaseConfig);

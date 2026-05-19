@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e2e8f0"/>
+  <g transform="translate(400,280)">
+    <rect x="-40" y="-30" width="80" height="60" rx="6" fill="none" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="0" cy="-8" r="10" fill="none" stroke="#94a3b8" stroke-width="3"/>
+    <polyline points="-30,20 -10,0 5,10 15,2 30,20" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <text x="400" y="340" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="16" font-weight="500">Belum ada foto</text>
+</svg>
