@@ -63,8 +63,8 @@ export default function AdminDashboard() {
         </div>
       </aside>
 
-      <button className="admin__mobile-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
-        ☰ Menu
+      <button className={`admin__mobile-toggle ${sidebarOpen ? 'admin__mobile-toggle--open' : ''}`} onClick={() => setSidebarOpen(!sidebarOpen)}>
+        {sidebarOpen ? '✕' : '☰ Menu'}
       </button>
 
       <main className="admin__main">

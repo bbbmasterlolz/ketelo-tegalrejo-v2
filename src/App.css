@@ -694,7 +694,7 @@ a {
 
 .gallery__filter-btn--active {
   background: var(--color-primary);
-  color: #fff;
+  color: #fff !important;
   border-color: var(--color-primary);
 }
 
@@ -1034,6 +1034,7 @@ a {
 .contact {
   padding: 100px 24px;
   background: var(--color-bg-alt);
+  overflow-x: hidden;
 }
 
 .contact__container {
@@ -1045,6 +1046,10 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
+}
+
+.contact__grid>* {
+  min-width: 0;
 }
 
 .contact__info {
@@ -1089,6 +1094,7 @@ a {
   color: var(--color-text-light);
   font-size: 0.88rem;
   line-height: 1.6;
+  word-break: break-word;
 }
 
 .contact__map {
@@ -1096,6 +1102,28 @@ a {
   overflow: hidden;
   min-height: 380px;
   box-shadow: var(--shadow);
+  width: 100%;
+}
+
+.contact__map iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .contact {
+    padding: 80px 16px;
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__map {
+    min-height: 300px;
+  }
 }
 
 /* ===== FOOTER ===== */
@@ -1584,6 +1612,15 @@ a {
   cursor: pointer;
   font-family: var(--font-body);
   font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.admin__mobile-toggle--open {
+  left: 210px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .admin__main {
