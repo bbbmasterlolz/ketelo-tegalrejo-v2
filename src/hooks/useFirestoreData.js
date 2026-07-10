@@ -9,30 +9,43 @@ export function useFirestoreData() {
     galeri: fallbackGaleri,
     agenda: fallbackAgenda,
     potensi: fallbackPotensi,
-    loading: true,
+    loading: false,
   });
 
   useEffect(() => {
     let cancelled = false;
-    async function loadData() {
-      const [profile, pengurus, galeri, agenda, potensi] = await Promise.all([
-        fetchProfile(),
-        fetchPengurus(),
-        fetchGaleri(),
-        fetchAgenda(),
-        fetchPotensi(),
-      ]);
-      if (cancelled) return;
-      setData({
-        profile: profile || fallbackProfile,
-        pengurus: pengurus && pengurus.length > 0 ? pengurus : fallbackPengurus,
-        galeri: galeri && galeri.length > 0 ? galeri : fallbackGaleri,
-        agenda: agenda && agenda.length > 0 ? agenda : fallbackAgenda,
-        potensi: potensi && potensi.length > 0 ? potensi : fallbackPotensi,
-        loading: false,
-      });
-    }
-    loadData();
+
+    // Each fetch updates state independently as it resolves — no waiting for all
+    fetchProfile().then((profile) => {
+      if (!cancelled && profile) {
+        setData((prev) => ({ ...prev, profile }));
+      }
+    });
+
+    fetchPengurus().then((pengurus) => {
+      if (!cancelled && pengurus && pengurus.length > 0) {
+        setData((prev) => ({ ...prev, pengurus }));
+      }
+    });
+
+    fetchGaleri().then((galeri) => {
+      if (!cancelled && galeri && galeri.length > 0) {
+        setData((prev) => ({ ...prev, galeri }));
+      }
+    });
+
+    fetchAgenda().then((agenda) => {
+      if (!cancelled && agenda && agenda.length > 0) {
+        setData((prev) => ({ ...prev, agenda }));
+      }
+    });
+
+    fetchPotensi().then((potensi) => {
+      if (!cancelled && potensi && potensi.length > 0) {
+        setData((prev) => ({ ...prev, potensi }));
+      }
+    });
+
     return () => { cancelled = true; };
   }, []);
 

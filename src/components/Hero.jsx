@@ -7,7 +7,7 @@ export default function Hero({ profile }) {
   return (
     <section className="hero" id="beranda">
       <div className="hero__bg">
-        <img src={profile.hero_image || '/hero.png'} alt={`Pemandangan Padukuhan ${profile.nama_padukuhan}`} />
+        <img src={profile.hero_image || '/hero.webp'} alt={`Pemandangan Padukuhan ${profile.nama_padukuhan}`} />
       </div>
       <div className="hero__overlay" />
       <div className="hero__content">

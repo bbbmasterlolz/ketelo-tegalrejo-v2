@@ -27,11 +27,10 @@ function LoadingScreen() {
 }
 
 function PublicSite() {
-  const { profile, pengurus, galeri, agenda, potensi, loading } = useFirestoreData();
+  const { profile, pengurus, galeri, agenda, potensi } = useFirestoreData();
 
   return (
     <div className="app">
-      {loading && <LoadingScreen />}
       <Navbar />
       <main>
         <Hero profile={profile} />
