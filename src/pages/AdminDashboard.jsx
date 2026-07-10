@@ -164,7 +164,7 @@ function ProfilEditor() {
             <div className="admin__image-field">
               {form[field.key] && <img src={form[field.key]} alt={field.label} className="admin__image-preview" />}
               <input type="file" accept="image/*" onChange={(e) => handleImage(field.key, e.target.files[0])} />
-              <p className="admin__hint">Maks ~900KB. Gambar akan dikompresi otomatis.</p>
+              <p className="admin__hint">Maks ~650KB. Gambar akan dikompresi otomatis.</p>
             </div>
           ) : (
             <input type="text" value={form[field.key] || ''} onChange={(e) => handleChange(field.key, e.target.value)} />
@@ -207,6 +207,14 @@ const potensiFields = [
   { key: 'kontak', label: 'Kontak', type: 'text' },
   { key: 'foto', label: 'Foto', type: 'image' },
 ];
+
+/* ===== HELPERS ===== */
+function getBase64SizeKB(base64Str) {
+  if (!base64Str) return 0;
+  const raw = base64Str.split(',')[1] || base64Str;
+  const bytes = Math.ceil((raw.length * 3) / 4);
+  return (bytes / 1024).toFixed(1);
+}
 
 /* ===== GENERIC CRUD MANAGER ===== */
 function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: updateFn, remove: removeFn }) {
@@ -364,12 +372,13 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
               <th>No</th>
               {fields.filter(f => f.type !== 'image' && f.type !== 'textarea').map((f) => <th key={f.key}>{f.label}</th>)}
               {fields.some(f => f.type === 'image') && <th>Foto</th>}
+              {fields.some(f => f.type === 'image') && <th>Ukuran</th>}
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
             {items.length === 0 ? (
-              <tr><td colSpan={fields.filter(f => f.type !== 'image' && f.type !== 'textarea').length + (fields.some(f => f.type === 'image') ? 3 : 2)} className="admin__empty">Belum ada data. Klik tombol tambah di atas.</td></tr>
+              <tr><td colSpan={fields.filter(f => f.type !== 'image' && f.type !== 'textarea').length + (fields.some(f => f.type === 'image') ? 4 : 2)} className="admin__empty">Belum ada data. Klik tombol tambah di atas.</td></tr>
             ) : items.map((item, i) => (
               <tr key={item.id}>
                 <td>{i + 1}</td>
@@ -379,6 +388,11 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
                 {fields.some(f => f.type === 'image') && (
                   <td>
                     {item.foto ? <img src={item.foto} alt="" className="admin__table-img" /> : '-'}
+                  </td>
+                )}
+                {fields.some(f => f.type === 'image') && (
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    {item.foto ? `${getBase64SizeKB(item.foto)} KB` : '-'}
                   </td>
                 )}
                 <td className="admin__actions">

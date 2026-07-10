@@ -6,8 +6,8 @@ import { db } from '../firebase';
 
 // ===== FIRESTORE BLOB SIZE CHECK =====
 // Firestore max document size is 1 MiB (1,048,576 bytes).
-// We reserve 100KB for other fields, so max photo blob ~900KB.
-const MAX_BLOB_BYTES = 900 * 1024; // 900 KB
+// We cap image blobs at 650KB to keep documents lean.
+const MAX_BLOB_BYTES = 650 * 1024; // 650 KB
 
 /**
  * Pre-check: validates that a base64 data URL doesn't exceed Firestore's
@@ -55,14 +55,14 @@ export function fileToBase64(file, maxWidth = 1200, maxHeight = 1200) {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Try quality levels until we fit under the limit
+        // Try quality levels until we fit under the limit (WebP @ 0.8)
         let quality = 0.8;
-        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        let dataUrl = canvas.toDataURL('image/webp', quality);
         let check = checkBlobSize(dataUrl);
 
         while (!check.ok && quality > 0.1) {
           quality -= 0.1;
-          dataUrl = canvas.toDataURL('image/jpeg', quality);
+          dataUrl = canvas.toDataURL('image/webp', quality);
           check = checkBlobSize(dataUrl);
         }
 
@@ -72,7 +72,7 @@ export function fileToBase64(file, maxWidth = 1200, maxHeight = 1200) {
           canvas.width = Math.floor(width * scaleFactor);
           canvas.height = Math.floor(height * scaleFactor);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+          dataUrl = canvas.toDataURL('image/webp', 0.6);
           check = checkBlobSize(dataUrl);
 
           if (!check.ok) {
