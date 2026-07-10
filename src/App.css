@@ -780,6 +780,9 @@ a {
   position: relative;
   max-width: 90vw;
   max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
@@ -1554,6 +1557,21 @@ a {
 
 .admin__nav-icon {
   font-size: 1.2rem;
+}
+
+.admin__nav-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.admin__nav-link {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.admin__nav-link:hover {
+  opacity: 1;
 }
 
 .admin__sidebar-footer {

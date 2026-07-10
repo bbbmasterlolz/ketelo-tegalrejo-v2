@@ -26,9 +26,6 @@ export const fallbackPengurus = [
   { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
   { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
   { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
-  { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
-  { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
-  { nama: '-', jabatan: '-', foto: PH, telepon: '-' },
 ];
 
 export const fallbackGaleri = [

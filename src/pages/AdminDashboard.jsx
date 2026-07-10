@@ -10,7 +10,7 @@ import {
   fileToBase64, checkBlobSize,
 } from '../services/firestore';
 import { fallbackProfile } from '../data/fallback';
-import { HiOutlineHome, HiOutlineUserGroup, HiOutlinePhotograph, HiOutlineCalendar, HiOutlineBriefcase, HiOutlineShieldCheck } from 'react-icons/hi';
+import { HiOutlineHome, HiOutlineUserGroup, HiOutlinePhotograph, HiOutlineCalendar, HiOutlineBriefcase, HiOutlineShieldCheck, HiOutlineExternalLink, HiOutlineBookOpen } from 'react-icons/hi';
 
 const TABS = [
   { key: 'profil', label: 'Profil', icon: <HiOutlineHome size={20} color="#2563eb" /> },
@@ -56,6 +56,15 @@ export default function AdminDashboard() {
               {tab.label}
             </button>
           ))}
+          <div className="admin__nav-divider" />
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
+            <span className="admin__nav-icon"><HiOutlineExternalLink size={20} color="#f59e0b" /></span>
+            GitHub
+          </a>
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
+            <span className="admin__nav-icon"><HiOutlineBookOpen size={20} color="#8b5cf6" /></span>
+            Cara Pemakaian
+          </a>
         </nav>
         <div className="admin__sidebar-footer">
           <p className="admin__user-email">{user?.email}</p>
