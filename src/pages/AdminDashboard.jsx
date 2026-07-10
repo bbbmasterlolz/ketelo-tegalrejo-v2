@@ -191,7 +191,7 @@ const pengurusFields = [
 
 const galeriFields = [
   { key: 'judul', label: 'Judul', type: 'text', required: true },
-  { key: 'deskripsi', label: 'Deskripsi', type: 'text' },
+  { key: 'deskripsi', label: 'Deskripsi', type: 'text', width: '200px' },
   { key: 'kategori', label: 'Kategori', type: 'text', required: true },
   { key: 'foto', label: 'Foto', type: 'image' },
 ];
@@ -199,13 +199,13 @@ const galeriFields = [
 const agendaFields = [
   { key: 'judul', label: 'Judul', type: 'text', required: true },
   { key: 'tanggal', label: 'Tanggal', type: 'date', required: true },
-  { key: 'deskripsi', label: 'Deskripsi', type: 'textarea' },
+  { key: 'deskripsi', label: 'Deskripsi', type: 'textarea', width: '200px' },
   { key: 'lokasi', label: 'Lokasi', type: 'text' },
 ];
 
 const potensiFields = [
   { key: 'nama', label: 'Nama', type: 'text', required: true },
-  { key: 'deskripsi', label: 'Deskripsi', type: 'textarea' },
+  { key: 'deskripsi', label: 'Deskripsi', type: 'textarea', width: '200px' },
   { key: 'kontak', label: 'Kontak', type: 'text' },
   { key: 'foto', label: 'Foto', type: 'image' },
 ];
@@ -372,7 +372,7 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
           <thead>
             <tr>
               <th>No</th>
-              {fields.filter(f => f.type !== 'image' && f.type !== 'textarea').map((f) => <th key={f.key}>{f.label}</th>)}
+              {fields.filter(f => f.type !== 'image' && f.type !== 'textarea').map((f) => <th key={f.key} style={f.width ? { minWidth: f.width } : undefined}>{f.label}</th>)}
               {fields.some(f => f.type === 'image') && <th>Foto</th>}
               {fields.some(f => f.type === 'image') && <th>Ukuran</th>}
               <th>Aksi</th>
@@ -524,7 +524,7 @@ function RegisterAdmin({ registerAdmin }) {
 
       {recentAccounts.length > 0 && (
         <div className="admin__register-recent">
-          <h3>Akun Baru Dibuat (Sesi Ini)</h3>
+          <h3>Akun Baru Dibuat</h3>
           <div className="admin__table-wrap">
             <table className="admin__table">
               <thead>

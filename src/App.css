@@ -1626,6 +1626,7 @@ a {
 .admin__main {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
   margin-left: 260px;
   padding: 32px;
 }
@@ -1644,6 +1645,7 @@ a {
 
 .admin__content {
   animation: fadeIn 0.3s ease;
+  min-width: 0;
 }
 
 .admin__loading {
