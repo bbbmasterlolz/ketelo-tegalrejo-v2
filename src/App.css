@@ -1963,6 +1963,54 @@ a {
   background: #b91c1c;
 }
 
+/* ===== ADMIN REGISTER ===== */
+.admin__register {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin__register-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-primary-lighter);
+}
+
+.admin__register-info-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.admin__register-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.admin__register-info p {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.admin__register-recent {
+  animation: fadeIn 0.3s ease;
+}
+
+.admin__register-recent h3 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
 /* ===== ADMIN RESPONSIVE ===== */
 @media (max-width: 768px) {
   .admin__sidebar {

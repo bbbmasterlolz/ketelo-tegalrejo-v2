@@ -10,7 +10,7 @@ import {
   fileToBase64, checkBlobSize,
 } from '../services/firestore';
 import { fallbackProfile } from '../data/fallback';
-import { HiOutlineHome, HiOutlineUserGroup, HiOutlinePhotograph, HiOutlineCalendar, HiOutlineBriefcase } from 'react-icons/hi';
+import { HiOutlineHome, HiOutlineUserGroup, HiOutlinePhotograph, HiOutlineCalendar, HiOutlineBriefcase, HiOutlineShieldCheck } from 'react-icons/hi';
 
 const TABS = [
   { key: 'profil', label: 'Profil', icon: <HiOutlineHome size={20} color="#2563eb" /> },
@@ -18,10 +18,11 @@ const TABS = [
   { key: 'galeri', label: 'Galeri', icon: <HiOutlinePhotograph size={20} color="#059669" /> },
   { key: 'agenda', label: 'Agenda', icon: <HiOutlineCalendar size={20} color="#d97706" /> },
   { key: 'potensi', label: 'Potensi', icon: <HiOutlineBriefcase size={20} color="#dc2626" /> },
+  { key: 'akun', label: 'Akun Admin', icon: <HiOutlineShieldCheck size={20} color="#0891b2" /> },
 ];
 
 export default function AdminDashboard() {
-  const { user, logout } = useAuth();
+  const { user, logout, registerAdmin } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('profil');
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -77,6 +78,7 @@ export default function AdminDashboard() {
           {activeTab === 'galeri' && <CrudManager collection="galeri" fields={galeriFields} fetch={fetchGaleri} add={addGaleri} update={updateGaleri} remove={deleteGaleri} />}
           {activeTab === 'agenda' && <CrudManager collection="agenda" fields={agendaFields} fetch={fetchAgenda} add={addAgenda} update={updateAgenda} remove={deleteAgenda} />}
           {activeTab === 'potensi' && <CrudManager collection="potensi" fields={potensiFields} fetch={fetchPotensi} add={addPotensi} update={updatePotensi} remove={deletePotensi} />}
+          {activeTab === 'akun' && <RegisterAdmin registerAdmin={registerAdmin} />}
         </div>
       </main>
     </div>
@@ -404,6 +406,149 @@ function CrudManager({ collection, fields, fetch: fetchFn, add: addFn, update: u
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+/* ===== REGISTER ADMIN ===== */
+function RegisterAdmin({ registerAdmin }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [msgType, setMsgType] = useState('');
+  const [recentAccounts, setRecentAccounts] = useState([]);
+
+  const showMsg = (text, type) => {
+    setMsg(text);
+    setMsgType(type);
+    if (type === 'ok') {
+      setTimeout(() => { setMsg(''); setMsgType(''); }, 5000);
+    }
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setMsg('');
+
+    // Validation
+    if (!email || !password) {
+      showMsg('Email dan password wajib diisi.', 'err');
+      return;
+    }
+    if (password.length < 6) {
+      showMsg('Password minimal 6 karakter.', 'err');
+      return;
+    }
+    if (password !== confirmPassword) {
+      showMsg('Konfirmasi password tidak cocok.', 'err');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const newUser = await registerAdmin(email, password);
+      setRecentAccounts(prev => [{ email: newUser.email, uid: newUser.uid, createdAt: new Date().toLocaleString('id-ID') }, ...prev]);
+      showMsg(`Akun admin berhasil dibuat untuk ${email}!`, 'ok');
+      setEmail('');
+      setPassword('');
+      setConfirmPassword('');
+    } catch (err) {
+      if (err.code === 'auth/email-already-in-use') {
+        showMsg('Email ini sudah terdaftar.', 'err');
+      } else if (err.code === 'auth/invalid-email') {
+        showMsg('Format email tidak valid.', 'err');
+      } else if (err.code === 'auth/weak-password') {
+        showMsg('Password terlalu lemah. Minimal 6 karakter.', 'err');
+      } else {
+        showMsg('Gagal membuat akun: ' + err.message, 'err');
+      }
+    }
+    setSaving(false);
+  };
+
+  return (
+    <div className="admin__register">
+      <div className="admin__register-info">
+        <div className="admin__register-info-icon">🔒</div>
+        <div>
+          <h3>Pembuatan Akun Baru</h3>
+          <p>Gunakan fitur ini untuk membuat akun admin baru. Pastikan data yang dimasukkan sudah benar.</p>
+        </div>
+      </div>
+
+      <div className="admin__form-card">
+        <h3>Tambah Akun Admin Baru</h3>
+        {msg && <div className={`admin__msg admin__msg--${msgType}`}>{msg}</div>}
+
+        <form onSubmit={handleRegister}>
+          <div className="admin__field">
+            <label>Email <span className="admin__required">*</span></label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin.baru@example.com"
+              required
+              autoComplete="off"
+            />
+          </div>
+          <div className="admin__field">
+            <label>Password <span className="admin__required">*</span></label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Minimal 6 karakter"
+              required
+              autoComplete="new-password"
+            />
+          </div>
+          <div className="admin__field">
+            <label>Konfirmasi Password <span className="admin__required">*</span></label>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Ulangi password"
+              required
+              autoComplete="new-password"
+            />
+          </div>
+          <button type="submit" className="admin__save-btn" disabled={saving}>
+            {saving ? 'Memproses...' : '🛡️ Buat Akun Admin'}
+          </button>
+        </form>
+      </div>
+
+      {recentAccounts.length > 0 && (
+        <div className="admin__register-recent">
+          <h3>Akun Baru Dibuat (Sesi Ini)</h3>
+          <div className="admin__table-wrap">
+            <table className="admin__table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Email</th>
+                  <th>UID</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentAccounts.map((acc, i) => (
+                  <tr key={acc.uid}>
+                    <td>{i + 1}</td>
+                    <td>{acc.email}</td>
+                    <td style={{ fontSize: '0.78rem', fontFamily: 'monospace', opacity: 0.7 }}>{acc.uid.slice(0, 12)}...</td>
+                    <td>{acc.createdAt}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
