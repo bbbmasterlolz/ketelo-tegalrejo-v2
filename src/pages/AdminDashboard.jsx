@@ -57,7 +57,7 @@ export default function AdminDashboard() {
             </button>
           ))}
           <div className="admin__nav-divider" />
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
+          <a href="https://google.https://github.com/bbbmasterlolz/ketelo-tegalrejo-v2" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
             <span className="admin__nav-icon"><HiOutlineExternalLink size={20} color="#f59e0b" /></span>
             GitHub
           </a>

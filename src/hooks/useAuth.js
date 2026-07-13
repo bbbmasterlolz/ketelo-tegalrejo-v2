@@ -5,12 +5,13 @@ import { auth } from '../firebase';
 
 // Firebase config needed for secondary app instance
 const firebaseConfig = {
-  apiKey: "AIzaSyC8u0YZ0NRRJxjEYX5RwMdlUwUx1MH3cfA",
-  authDomain: "ketelo-tegalrejo.firebaseapp.com",
-  projectId: "ketelo-tegalrejo",
-  storageBucket: "ketelo-tegalrejo.firebasestorage.app",
-  messagingSenderId: "41122558498",
-  appId: "1:41122558498:web:5edee8641d447046e3907b"
+  apiKey: "AIzaSyDnXgtHlDKALElYkcKRicpmOdnSLACL1p0",
+  authDomain: "ketelo-tegalrejo-gedangsari.firebaseapp.com",
+  projectId: "ketelo-tegalrejo-gedangsari",
+  storageBucket: "ketelo-tegalrejo-gedangsari.firebasestorage.app",
+  messagingSenderId: "638709678799",
+  appId: "1:638709678799:web:90aa146cbf0f8e82536dba",
+  measurementId: "G-0EK64R51YD"
 };
 
 export function useAuth() {
