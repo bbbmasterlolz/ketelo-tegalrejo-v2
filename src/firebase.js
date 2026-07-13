@@ -1,9 +1,8 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import { getAnalytics } from 'firebase/analytics';
 
-// TODO: Replace with your actual Firebase config from Firebase Console
-// Go to: Firebase Console > Project Settings > General > Your apps > Firebase SDK snippet
 const firebaseConfig = {
   apiKey: "AIzaSyDnXgtHlDKALElYkcKRicpmOdnSLACL1p0",
   authDomain: "ketelo-tegalrejo-gedangsari.firebaseapp.com",
@@ -17,4 +16,5 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+export const analytics = getAnalytics(app);
 export default app;

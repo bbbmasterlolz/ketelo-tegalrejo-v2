@@ -19,7 +19,7 @@ export default function Gallery({ galeri }) {
       <div className={`gallery__container ${isInView ? 'animate-in' : ''}`} ref={ref}>
         <div className="section-header">
           <p className="section-header__label">Galeri Foto</p>
-          <h2 className="section-header__title">Dokumentasi Kegiatan</h2>
+          <h2 className="section-header__title">Dokumentasi</h2>
           <div className="section-header__line" />
         </div>
 
