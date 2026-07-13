@@ -57,11 +57,11 @@ export default function AdminDashboard() {
             </button>
           ))}
           <div className="admin__nav-divider" />
-          <a href="https://google.https://github.com/bbbmasterlolz/ketelo-tegalrejo-v2" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
+          <a href="https://github.com/bbbmasterlolz/ketelo-tegalrejo-v2" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
             <span className="admin__nav-icon"><HiOutlineExternalLink size={20} color="#f59e0b" /></span>
             GitHub
           </a>
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
+          <a href="https://docs.google.com/document/d/16qqJSwyZWT8CoqnYF_8CE8c1KgmHGJSa8c0hcmzxS6M/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="admin__nav-btn admin__nav-link">
             <span className="admin__nav-icon"><HiOutlineBookOpen size={20} color="#8b5cf6" /></span>
             Cara Pemakaian
           </a>
