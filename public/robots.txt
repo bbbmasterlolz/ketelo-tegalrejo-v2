@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /admin
+
+Sitemap: https://ketelo-tegalrejo-gedangsari.web.app/sitemap.xml
